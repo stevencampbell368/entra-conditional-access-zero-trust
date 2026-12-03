@@ -23,7 +23,16 @@ Four Conditional Access policies were configured in a dedicated test tenant and 
 
 The following diagram illustrates the Conditional Access evaluation workflow, from user sign-in context through policy evaluation and access-control decisions.
 
-![Conditional Access Architecture](diagrams/architecture.png)
+```mermaid
+flowchart TD
+    A[Microsoft Entra ID test users and groups] --> B[Conditional Access policies]
+    B --> C[Sign-in context and target resource]
+    C --> D[Conditional Access What If evaluation]
+    D --> E[Policies that apply]
+    D --> F[Policies that do not apply]
+    E --> G[Grant and session controls displayed]
+    G --> H[Evidence review before enforcement]
+```
 
 ### Architecture workflow
 
@@ -169,73 +178,73 @@ The following screenshots document the lab environment and Conditional Access po
 
 Conditional Access management area in the Microsoft Entra admin centre.
 
-![Conditional Access Overview](screenshots/02-conditional-access-overview.webp)
+![Conditional Access Overview](Screenshots/02-conditional-access-overview.webp)
 
 ### 2. Bulk User Creation
 
 Fictional test users prepared for the lab environment.
 
-![Bulk User Creation](screenshots/03-bulk-operations-create.webp)
+![Bulk User Creation](Screenshots/03-bulk-operations-create.webp)
 
 ### 3. Security Groups
 
 Departmental, contractor and IAM security groups configured in the tenant.
 
-![Security Groups](screenshots/04-security-groups.webp)
+![Security Groups](Screenshots/04-security-groups.webp)
 
 ### 4. Dynamic Membership Rules
 
 Example dynamic membership rule using the user department attribute.
 
-![Dynamic Membership Rules](screenshots/05-dynamic-membership-rules.webp)
+![Dynamic Membership Rules](Screenshots/05-dynamic-membership-rules.webp)
 
 ### 5. Group Membership
 
 Example security group and its membership configuration.
 
-![Group Membership](screenshots/06-group-membership.webp)
+![Group Membership](Screenshots/06-group-membership.webp)
 
 ### 6. CA001 – Require MFA for All Users
 
 Policy overview showing the user scope, target resources and Report-only state.
 
-![CA001 Policy Overview](screenshots/07-CA001-policy-overview.webp)
+![CA001 Policy Overview](Screenshots/07-CA001-policy-overview.webp)
 
 ### 7. CA001 – MFA Grant Control
 
 Grant control configured to require multifactor authentication.
 
-![CA001 Grant Controls](screenshots/08-CA001-grant-controls.webp)
+![CA001 Grant Controls](Screenshots/08-CA001-grant-controls.webp)
 
 ### 8. CA002 – Privileged Account Authentication
 
 Phishing-resistant MFA authentication strength configured for privileged access.
 
-![CA002 Authentication Controls](screenshots/09-CA002-authentication-controls.webp)
+![CA002 Authentication Controls](Screenshots/09-CA002-authentication-controls.webp)
 
 ### 9. CA003 – Block Legacy Authentication
 
 Policy overview for legacy authentication restrictions.
 
-![CA003 Policy Overview](screenshots/10-CA003-policy-overview.webp)
+![CA003 Policy Overview](Screenshots/10-CA003-policy-overview.webp)
 
 ### 10. CA004 – Require Compliant Devices
 
 Policy overview for the device compliance requirement.
 
-![CA004 Policy Overview](screenshots/11-CA004-policy-overview.webp)
+![CA004 Policy Overview](Screenshots/11-CA004-policy-overview.webp)
 
 ### 11. CA004 – Target Group and Resource
 
 Limited group scope and Office 365 resource selection.
 
-![CA004 Target Configuration](screenshots/12-CA004-compliance-target.webp)
+![CA004 Target Configuration](Screenshots/12-CA004-compliance-target.webp)
 
 ### 12. CA004 – Device Compliance Grant Control
 
 Grant control requiring the device to be marked as compliant.
 
-![CA004 Compliance Grant Control](screenshots/13-CA004-compliance-controls.webp)
+![CA004 Compliance Grant Control](Screenshots/13-CA004-compliance-controls.webp)
 
 ## Security Considerations
 
