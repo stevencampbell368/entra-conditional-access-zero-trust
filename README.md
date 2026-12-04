@@ -282,7 +282,7 @@ The separate CA003 **Other clients** scenario is still outstanding and should be
 
 ## Licensing and Implementation Limitations
 
-This lab was carried out in a Microsoft Entra ID P2-licensed test tenant.
+This lab was carried out while a Microsoft Entra ID P2 licence was available in the test tenant. The tenant is no longer P2-licensed, so the original P2 configuration and test scenarios may not currently be reproducible without restoring the required licence.
 
 Microsoft Entra ID P1 provides the licensing entitlement for core Conditional Access functionality, including the policy scenarios demonstrated in this project. Microsoft Entra ID P2 includes the P1 Conditional Access capabilities and adds access to Microsoft Entra ID Protection features, including risk-based Conditional Access using user risk and sign-in risk signals.
 
