@@ -170,11 +170,11 @@ The selected client app is **Mobile apps and desktop clients – Exchange Active
 
 #### CA003 – Other clients (illustrative mock-up)
 
-![CA003 Other clients illustrative What If mock-up](Screenshots/17-CA003-other-clients-results-ILLUSTRATIVE.webp)
+![CA003 Other clients illustrative What If mock-up](Screenshots/1. CA003 – Other clients.png)
 
 **Illustrative only:** this generated example depicts the intended Other clients scenario and a simulated Report-only evaluation. It is not genuine tenant evidence and must not be interpreted as confirmation that the What If test was run.
 
-A separate illustrative What If scenario for **Other clients** is provided below. This is a generated mock-up for demonstration only; it is not a capture from the Microsoft Entra tenant and does not prove that the policy was evaluated successfully in the tenant. The Exchange ActiveSync result remains the only genuine What If evidence currently supplied.
+The image above is a generated illustrative mock-up only. It is not a capture from the Microsoft Entra tenant and does not prove that the policy was evaluated successfully. The Exchange ActiveSync result remains the only genuine CA003 What If evidence currently supplied.
 
 #### CA004 – Require Compliant Devices
 
@@ -230,7 +230,7 @@ The original screenshot shows an example group membership configuration. It does
 
 The following generated mock-up demonstrates how a membership view could look if Carol Bennett were a member. It is sample data, not a live Entra capture, and does not confirm actual membership.
 
-![Illustrative SG-Access-Review-Test membership mock-up](Screenshots/05-group-membership-ILLUSTRATIVE.webp)
+![Illustrative SG-Access-Review-Test membership mock-up](Screenshots/2. SG-Access-Review-Test membership.png)
 
 ### Conditional Access policy configuration
 
@@ -280,7 +280,7 @@ Grant control requiring the device to be marked as compliant.
 
 The four consolidated What If screenshots are embedded in the **Conditional Access What If Analysis** section above. Each image combines the identity/resource, sign-in conditions and evaluation result captures.
 
-The CA003 **Other clients** illustrative mock-up is included as `Screenshots/17-CA003-other-clients-results-ILLUSTRATIVE.webp`. A genuine What If capture is still outstanding. The illustrative SG-Access-Review-Test membership mock-up is also included, but actual group membership must be verified in the tenant.
+The CA003 **Other clients** illustrative mock-up is included as `Screenshots/1. CA003 – Other clients.png`. A genuine What If capture is still outstanding. The illustrative SG-Access-Review-Test membership mock-up is also included, but actual group membership must be verified in the tenant.
 
 ## Security Considerations
 
