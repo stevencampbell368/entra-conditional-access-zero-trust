@@ -152,19 +152,19 @@ Each consolidated screenshot combines the three related captures in order: ident
 
 #### CA001 – Require MFA for All Users
 
-![CA001 What If analysis – Alice Morgan](Screenshots/13-CA001-what-if-results.webp)
+![CA001 What If analysis – Alice Morgan](Screenshots/14-CA001-what-if-results.webp)
 
 The result lists CA001 with the grant control **Require multifactor authentication**.
 
 #### CA002 – Protect Privileged Accounts
 
-![CA002 What If analysis – Emma Foster](Screenshots/14-CA002-what-if-results.webp)
+![CA002 What If analysis – Emma Foster](Screenshots/15-CA002-what-if-results.webp)
 
 The result lists CA001 and CA002. CA002 uses the **Phishing-resistant MFA** authentication strength.
 
 #### CA003 – Block Legacy Authentication (Exchange ActiveSync)
 
-![CA003 What If analysis – Bob Williams – Exchange ActiveSync](Screenshots/15-CA003-exchange-activesync-results.webp)
+![CA003 What If analysis – Bob Williams – Exchange ActiveSync](Screenshots/16-CA003-exchange-activesync-results.webp)
 
 The selected client app is **Mobile apps and desktop clients – Exchange ActiveSync**. The result lists CA001 and CA003, with CA003 configured to **Block access**.
 
@@ -172,7 +172,7 @@ A separate What If run for **Other clients** has not been included in the suppli
 
 #### CA004 – Require Compliant Devices
 
-![CA004 What If analysis – Carol Bennett](Screenshots/16-CA004-what-if-results.webp)
+![CA004 What If analysis – Carol Bennett](Screenshots/18-CA004-what-if-results.webp)
 
 The result lists CA001 and CA004. CA004 is configured to **Require device to be marked as compliant**.
 
