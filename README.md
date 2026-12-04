@@ -150,36 +150,54 @@ The Conditional Access What If tool is used to simulate sign-in scenarios and id
 
 The planned scenarios use Windows as the device platform and Office 365 SharePoint Online as the target cloud resource. The client application is varied for legacy authentication testing.
 
-### Test scenarios
+### Test scenarios and observed results
 
-| Policy | Test identity | Scenario | Expected policy evaluation |
+| Policy | Test identity | Sign-in context | Policies listed as applying |
 |---|---|---|---|
-| CA001 – Require MFA | Alice Morgan | Standard browser sign-in | CA001 should apply with the MFA grant control |
-| CA002 – Protect Privileged Accounts | Emma Foster | Privileged browser sign-in | CA002 should apply with phishing-resistant MFA; CA001 may also apply |
-| CA003 – Block Legacy Authentication | Bob Williams | Exchange ActiveSync | CA003 should apply with Block access; CA001 may also apply |
-| CA003 – Block Legacy Authentication | Bob Williams | Other clients | CA003 should apply with Block access; CA001 may also apply |
-| CA004 – Require Compliant Devices | Carol Bennett | Browser sign-in | CA004 should apply only if Carol is in the selected target group and the simulation context matches the policy |
+| CA001 – Require MFA | Alice Morgan | Windows; Browser | CA001 – Require MFA for All Users |
+| CA002 – Protect Privileged Accounts | Emma Foster | Windows; Browser | CA001 and CA002 |
+| CA003 – Block Legacy Authentication | Bob Williams | Windows; Mobile apps and desktop clients – Exchange ActiveSync | CA001 and CA003 |
+| CA004 – Require Compliant Devices | Carol Bennett | Windows; Browser | CA001 and CA004 |
+
+All four policies are shown in **Report-only** mode in the evaluation results. The target resource in the captured scenarios is **Office 365 SharePoint Online**.
 
 ### What If evidence
 
-Add the What If result screenshots after each scenario has been run and checked. Capture the simulated user, target resource, client app/device context and the policies listed as applying or not applying.
+Each consolidated screenshot combines the three related captures in order: identity and target resource, sign-in conditions, and evaluation results.
 
-**Planned screenshot filenames:**
+#### CA001 – Require MFA for All Users
 
-- `13-CA001-what-if-results.webp`
-- `14-CA002-what-if-results.webp`
-- `15-CA003-exchange-activesync-results.webp`
-- `16-CA003-other-clients-results.webp`
-- `17-CA004-what-if-results.webp`
+![CA001 What If analysis – Alice Morgan](Screenshots/13-CA001-what-if-results.webp)
 
-What If results demonstrate policy applicability for the simulated conditions. They do not demonstrate that MFA was completed, that a device passed compliance, or that legacy access was actually blocked.
+The result lists CA001 with the grant control **Require multifactor authentication**.
+
+#### CA002 – Protect Privileged Accounts
+
+![CA002 What If analysis – Emma Foster](Screenshots/14-CA002-what-if-results.webp)
+
+The result lists CA001 and CA002. CA002 uses the **Phishing-resistant MFA** authentication strength.
+
+#### CA003 – Block Legacy Authentication (Exchange ActiveSync)
+
+![CA003 What If analysis – Bob Williams – Exchange ActiveSync](Screenshots/15-CA003-exchange-activesync-results.webp)
+
+The selected client app is **Mobile apps and desktop clients – Exchange ActiveSync**. The result lists CA001 and CA003, with CA003 configured to **Block access**.
+
+A separate What If run for **Other clients** has not been included in the supplied evidence. Add it as `Screenshots/17-CA003-other-clients-results.webp` after capturing that distinct scenario. The Exchange ActiveSync result does not validate the Other clients category.
+
+#### CA004 – Require Compliant Devices
+
+![CA004 What If analysis – Carol Bennett](Screenshots/16-CA004-what-if-results.webp)
+
+The result lists CA001 and CA004. CA004 is configured to **Require device to be marked as compliant**.
 
 ### Validation points
 
-- Confirm that the CA004 test identity is a member of `SG-Access-Review-Test`.
-- Run and capture separate CA003 What If tests for Exchange ActiveSync and Other clients.
-- Check the What If output against the intended policy scope and grant controls before recording a test as passed.
-- Retain the result showing policies that do not apply as well as policies that do apply, where useful to explain policy scope.
+- Confirm that Carol Bennett belongs to `SG-Access-Review-Test` before treating the CA004 identity scope as validated. The previously supplied group-membership evidence showed `SG-Finance-Users`, not `SG-Access-Review-Test`.
+- Run and capture a separate CA003 What If test for **Other clients**.
+- What If results show simulated policy applicability; they do not prove that MFA was completed, a device passed Intune compliance, or legacy authentication was blocked.
+- The portal warns that classic policies are not evaluated by this tool.
+- Keep policies in Report-only mode while reviewing impact and exclusions.
 
 ## Screenshots and Implementation Evidence
 
@@ -263,7 +281,9 @@ Grant control requiring the device to be marked as compliant.
 
 ### What If evaluation evidence
 
-What If screenshots will be added here after the scenarios have been executed and the results reviewed. See the planned filenames in the What If section above.
+The four consolidated What If screenshots are embedded in the **Conditional Access What If Analysis** section above. Each image combines the identity/resource, sign-in conditions and evaluation result captures.
+
+The separate CA003 **Other clients** scenario is still outstanding and should be added as `Screenshots/17-CA003-other-clients-results.webp` when captured.
 
 ## Security Considerations
 
