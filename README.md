@@ -21,26 +21,11 @@ Four Conditional Access policies were configured in a dedicated test tenant and 
 
 ## Architecture
 
-The diagram illustrates the Conditional Access evaluation workflow, from test identities and sign-in context through policy evaluation and access-control decisions.
+The project architecture is documented in the diagram below. The source image is maintained in the repository's `Diagrams/` directory.
 
-```mermaid
-flowchart TD
-    A[Microsoft Entra ID test users and groups] --> B[Conditional Access policies]
-    B --> C[Sign-in context and target resource]
-    C --> D[Conditional Access evaluation / What If]
-    D --> E[Policies that apply]
-    D --> F[Policies that do not apply]
-    E --> G[Grant controls and policy result]
-    G --> H[Evidence review before enforcement]
-```
+![Microsoft Entra ID Zero Trust and Conditional Access Architecture](Diagrams/architecture.png)
 
-### Architecture workflow
-
-1. Test identities and security groups are created in Microsoft Entra ID.
-2. Conditional Access policies define the users, resources and sign-in conditions in scope.
-3. The What If tool simulates sign-in scenarios for selected identities and resources.
-4. Microsoft Entra evaluates which policies apply and displays their configured controls.
-5. Policy configuration and evaluation evidence are reviewed before any enforcement decision.
+[View architecture diagram](Diagrams/architecture.png)
 
 ## Technologies Used
 
