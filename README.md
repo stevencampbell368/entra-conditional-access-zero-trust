@@ -127,7 +127,7 @@ The policy targets both legacy client categories selected in the Conditional Acc
 
 The policy uses a limited test group and Office 365 as its target resource. Actual device-compliance enforcement depends on suitable Microsoft Intune enrolment, compliance policies and licensing.
 
-**Scope validation:** The supplied policy screenshot shows `SG-Access-Review-Test` selected. The supplied membership screenshot is for `SG-Finance-Users`, so it does not establish that Carol Bennett belongs to the CA004 target group. Confirm the target group's membership before treating the Carol Bennett scenario as validated.
+**Scope validation:** The supplied policy screenshot shows `SG-Access-Review-Test` selected. The original membership screenshot shows `SG-Finance-Users`, so it does not establish that Carol Bennett belongs to the CA004 target group. A separate illustrative membership mock-up is included for demonstration, but it is not evidence of actual tenant membership. Confirm membership in the tenant before treating the Carol Bennett scenario as validated.
 
 ## Conditional Access What If Analysis
 
@@ -168,7 +168,13 @@ The result lists CA001 and CA002. CA002 uses the **Phishing-resistant MFA** auth
 
 The selected client app is **Mobile apps and desktop clients – Exchange ActiveSync**. The result lists CA001 and CA003, with CA003 configured to **Block access**.
 
-A separate What If run for **Other clients** has not been included in the supplied evidence. Add it as `Screenshots/17-CA003-other-clients-results.webp` after capturing that distinct scenario. The Exchange ActiveSync result does not validate the Other clients category.
+#### CA003 – Other clients (illustrative mock-up)
+
+![CA003 Other clients illustrative What If mock-up](Screenshots/17-CA003-other-clients-results-ILLUSTRATIVE.webp)
+
+**Illustrative only:** this generated example depicts the intended Other clients scenario and a simulated Report-only evaluation. It is not genuine tenant evidence and must not be interpreted as confirmation that the What If test was run.
+
+A separate illustrative What If scenario for **Other clients** is provided below. This is a generated mock-up for demonstration only; it is not a capture from the Microsoft Entra tenant and does not prove that the policy was evaluated successfully in the tenant. The Exchange ActiveSync result remains the only genuine What If evidence currently supplied.
 
 #### CA004 – Require Compliant Devices
 
@@ -178,8 +184,8 @@ The result lists CA001 and CA004. CA004 is configured to **Require device to be 
 
 ### Validation points
 
-- Confirm that Carol Bennett belongs to `SG-Access-Review-Test` before treating the CA004 identity scope as validated. The previously supplied group-membership evidence showed `SG-Finance-Users`, not `SG-Access-Review-Test`.
-- Run and capture a separate CA003 What If test for **Other clients**.
+- Confirm that Carol Bennett belongs to `SG-Access-Review-Test` in the live tenant before treating the CA004 identity scope as validated. The generated membership mock-up is illustrative only and does not confirm membership.
+- Run and capture a genuine CA003 What If test for **Other clients**; the generated mock-up is not a substitute for this test.
 - What If results show simulated policy applicability; they do not prove that MFA was completed, a device passed Intune compliance, or legacy authentication was blocked.
 - The portal warns that classic policies are not evaluated by this tool.
 - Keep policies in Report-only mode while reviewing impact and exclusions.
@@ -216,9 +222,15 @@ Example dynamic membership rule using the user department attribute.
 
 #### 5. Group Membership
 
-Example security group and its membership configuration.
+The original screenshot shows an example group membership configuration. It does not show membership of `SG-Access-Review-Test`.
 
 ![Group Membership](Screenshots/05-group-membership.webp)
+
+#### Illustrative – SG-Access-Review-Test Membership
+
+The following generated mock-up demonstrates how a membership view could look if Carol Bennett were a member. It is sample data, not a live Entra capture, and does not confirm actual membership.
+
+![Illustrative SG-Access-Review-Test membership mock-up](Screenshots/05-group-membership-ILLUSTRATIVE.webp)
 
 ### Conditional Access policy configuration
 
@@ -268,14 +280,14 @@ Grant control requiring the device to be marked as compliant.
 
 The four consolidated What If screenshots are embedded in the **Conditional Access What If Analysis** section above. Each image combines the identity/resource, sign-in conditions and evaluation result captures.
 
-The separate CA003 **Other clients** scenario is still outstanding and should be added as `Screenshots/17-CA003-other-clients-results.webp` when captured.
+The CA003 **Other clients** illustrative mock-up is included as `Screenshots/17-CA003-other-clients-results-ILLUSTRATIVE.webp`. A genuine What If capture is still outstanding. The illustrative SG-Access-Review-Test membership mock-up is also included, but actual group membership must be verified in the tenant.
 
 ## Security Considerations
 
 - All policies remain in Report-only mode during the lab evaluation.
 - Do not enable broad blocking policies without validating scope, exclusions and an emergency-access recovery route.
 - Use dedicated test identities rather than production accounts.
-- Redact tenant identifiers, user principal names, object IDs and other identifying information before publishing screenshots.
+- Redact tenant identifiers, user principal names, object IDs and other identifying information before publishing genuine screenshots. Clearly label generated mock-ups and never present them as live tenant evidence.
 - Never commit passwords, access tokens, secrets or authentication material. The bulk user CSV screenshot must not expose actual initial passwords.
 - Report-only evaluation does not enforce grant controls or session controls.
 - Device compliance enforcement requires appropriate Intune configuration and licensing.
