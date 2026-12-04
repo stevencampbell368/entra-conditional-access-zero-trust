@@ -282,9 +282,25 @@ The separate CA003 **Other clients** scenario is still outstanding and should be
 
 ## Licensing and Implementation Limitations
 
-Conditional Access generally requires Microsoft Entra ID P1 or an eligible licensing bundle. Risk-based Conditional Access capabilities require Microsoft Entra ID P2. Device-compliance enforcement depends on suitable Microsoft Intune and Entra licensing.
+This lab was carried out in a Microsoft Entra ID P2-licensed test tenant.
 
-Licensing and feature availability should be checked in the target tenant. This project documents the configured policy design and simulated evaluation; it does not claim that all controls have been enforced through live sign-ins.
+Microsoft Entra ID P1 provides the licensing entitlement for core Conditional Access functionality, including the policy scenarios demonstrated in this project. Microsoft Entra ID P2 includes the P1 Conditional Access capabilities and adds access to Microsoft Entra ID Protection features, including risk-based Conditional Access using user risk and sign-in risk signals.
+
+Although the lab used P2, the four policies documented here do not implement risk-based conditions. P2 was the tenant's available licence tier; it should not be interpreted as a requirement for every policy demonstrated in this project.
+
+The compliant-device scenario also depends on appropriate Microsoft Intune licensing, device enrolment and configured compliance policies. Entra ID P2 alone does not establish device compliance.
+
+Licensing requirements can vary by feature and product integration. Confirm current entitlements for the tenant and users before deploying policies in a production environment.
+
+### Microsoft documentation
+
+- [Microsoft Entra licensing](https://learn.microsoft.com/en-us/entra/fundamentals/licensing) – licensing entitlements for Microsoft Entra ID P1 and P2, Conditional Access and Identity Protection.
+- [Microsoft Entra Conditional Access overview](https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview) – Conditional Access concepts, supported controls and licence requirements.
+- [Plan a Conditional Access deployment](https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access) – deployment planning, licensing prerequisites, policy design and staged rollout.
+- [Troubleshoot Conditional Access with the What If tool](https://learn.microsoft.com/en-us/azure/active-directory/conditional-access/what-if-tool) – how simulated evaluations are configured and interpreted.
+- [Microsoft Entra ID Protection risk-based policies](https://learn.microsoft.com/en-us/entra/identity-protection/concept-identity-protection-policies) – P2 capabilities for user-risk and sign-in-risk policies.
+
+This project documents the configured policy design and simulated evaluation; it does not claim that all controls have been enforced through live sign-ins.
 
 ## Limitations and Future Improvements
 
