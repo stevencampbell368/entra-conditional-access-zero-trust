@@ -168,14 +168,6 @@ The result lists CA001 and CA002. CA002 uses the **Phishing-resistant MFA** auth
 
 The selected client app is **Mobile apps and desktop clients – Exchange ActiveSync**. The result lists CA001 and CA003, with CA003 configured to **Block access**.
 
-#### CA003 – Other clients (illustrative mock-up)
-
-![CA003 Other clients illustrative What If mock-up](Screenshots/1. CA003 – Other clients.png)
-
-**Illustrative only:** this generated example depicts the intended Other clients scenario and a simulated Report-only evaluation. It is not genuine tenant evidence and must not be interpreted as confirmation that the What If test was run.
-
-The image above is a generated illustrative mock-up only. It is not a capture from the Microsoft Entra tenant and does not prove that the policy was evaluated successfully. The Exchange ActiveSync result remains the only genuine CA003 What If evidence currently supplied.
-
 #### CA004 – Require Compliant Devices
 
 ![CA004 What If analysis – Carol Bennett](Screenshots/18-CA004-what-if-results.webp)
@@ -280,7 +272,7 @@ Grant control requiring the device to be marked as compliant.
 
 The four consolidated What If screenshots are embedded in the **Conditional Access What If Analysis** section above. Each image combines the identity/resource, sign-in conditions and evaluation result captures.
 
-The CA003 **Other clients** illustrative mock-up is included as `Screenshots/1. CA003 – Other clients.png`. A genuine What If capture is still outstanding. The illustrative SG-Access-Review-Test membership mock-up is also included, but actual group membership must be verified in the tenant.
+A genuine What If capture for **Other clients** is still outstanding. The illustrative SG-Access-Review-Test membership mock-up is also included, but actual group membership must be verified in the tenant.
 
 ## Security Considerations
 
